@@ -1,0 +1,107 @@
+{
+  "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+  "metadata": {
+    "name": "lb_clmm",
+    "version": "0.8.2",
+    "spec": "0.1.0",
+    "description": "Meteora Dynamic Liquidity Market Maker (DLMM)"
+  },
+  "instructions": [
+    {
+      "name": "swap",
+      "docs": [
+        "Swap token_x for token_y or vice-versa within an LbPair.",
+        "Bin arrays for the active price range MUST be appended as remaining_accounts."
+      ],
+      "discriminator": [248, 198, 158, 145, 225, 117, 135, 200],
+      "accounts": [
+        {
+          "name": "lb_pair",
+          "writable": true,
+          "docs": ["The LbPair (pool) account. Holds reserves, fee config, active bin id."]
+        },
+        {
+          "name": "bin_array_bitmap_extension",
+          "optional": true,
+          "docs": ["Present only when the active price range spans beyond the compact bitmap."]
+        },
+        {
+          "name": "reserve_x",
+          "writable": true,
+          "docs": ["SPL token account holding the pool's token X reserves."]
+        },
+        {
+          "name": "reserve_y",
+          "writable": true,
+          "docs": ["SPL token account holding the pool's token Y reserves."]
+        },
+        {
+          "name": "user_token_in",
+          "writable": true,
+          "docs": ["Caller's token account for the input token (deducted by the swap)."]
+        },
+        {
+          "name": "user_token_out",
+          "writable": true,
+          "docs": ["Caller's token account for the output token (credited by the swap)."]
+        },
+        {
+          "name": "token_x_mint",
+          "docs": ["Mint of token X for this pool."]
+        },
+        {
+          "name": "token_y_mint",
+          "docs": ["Mint of token Y for this pool."]
+        },
+        {
+          "name": "oracle",
+          "writable": true,
+          "docs": ["Pool TWAP oracle. Updated on every swap."]
+        },
+        {
+          "name": "host_fee_in",
+          "writable": true,
+          "optional": true,
+          "docs": ["Optional referral / host fee token account."]
+        },
+        {
+          "name": "user",
+          "signer": true,
+          "docs": ["Authorizes the debit of user_token_in. Must sign."]
+        },
+        {
+          "name": "token_x_program",
+          "docs": ["SPL Token program for mint X (classic or Token-2022)."]
+        },
+        {
+          "name": "token_y_program",
+          "docs": ["SPL Token program for mint Y (classic or Token-2022)."]
+        },
+        {
+          "name": "event_authority",
+          "docs": ["DLMM event-authority PDA: seeds=[b'__event_authority'], program=DLMM."]
+        },
+        {
+          "name": "program",
+          "docs": ["The DLMM program itself (required for self-referential CPI events)."]
+        }
+      ],
+      "args": [
+        {
+          "name": "amount_in",
+          "type": "u64",
+          "docs": ["Exact number of input tokens to sell."]
+        },
+        {
+          "name": "min_amount_out",
+          "type": "u64",
+          "docs": ["Minimum output tokens to receive; reverts if output falls below this."]
+        }
+      ]
+    }
+  ],
+  "accounts": [],
+  "events": [],
+  "errors": [],
+  "types": []
+}

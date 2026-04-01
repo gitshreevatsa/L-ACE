@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ───────────────────────────────────────────────────────── */
+:root {
+  --color-bg: #000000;
+  --color-surface: rgba(255, 255, 255, 0.06);
+  --color-surface-hover: rgba(255, 255, 255, 0.10);
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-border-hover: rgba(255, 255, 255, 0.20);
+  --color-neon: #00FF87;
+  --color-neon-dim: #00cc6a;
+  --color-gold: #FFD700;
+  --color-text: rgba(255, 255, 255, 0.95);
+  --color-muted: rgba(255, 255, 255, 0.45);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --blur: 24px;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #000000;
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100dvh;
+}
+
+/* Prevent horizontal scroll bounce on iOS without blocking vertical scroll */
+body {
+  overscroll-behavior-x: none;
+}
+
+#root {
+  min-height: 100dvh;
+  background: #000;
+}
+
+/* ── Glass Components ────────────────────────────────────────────────────── */
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: var(--radius);
+  }
+
+  .glass-sm {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+  }
+
+  .glass-hover {
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .glass-hover:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .neon-text {
+    color: #00FF87;
+    text-shadow: 0 0 8px #00FF8780;
+  }
+
+  .neon-border {
+    border-color: #00FF87;
+    box-shadow: 0 0 0 1px #00FF8740, 0 0 20px #00FF8720;
+  }
+
+  .gold-text {
+    color: #FFD700;
+    text-shadow: 0 0 8px #FFD70060;
+  }
+
+  .btn-glass {
+    @apply glass glass-hover cursor-pointer px-4 py-2.5 text-sm font-medium;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .btn-neon {
+    background: linear-gradient(135deg, #00FF87 0%, #00cc6a 100%);
+    color: #000;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    box-shadow: 0 0 20px #00FF8760;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .btn-neon:hover {
+    box-shadow: 0 0 32px #00FF87, 0 0 64px #00FF8740;
+    transform: translateY(-1px);
+  }
+
+  .btn-neon:active {
+    transform: translateY(0);
+    box-shadow: 0 0 12px #00FF8760;
+  }
+
+  .btn-neon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide:scrollbar {
+    display: none;
+  }
+}
+
+/* ── Slider custom styles ────────────────────────────────────────────────── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
+input[type='range']::-webkit-slider-track {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 100px;
+  height: 6px;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #00FF87;
+  box-shadow: 0 0 12px #00FF8780;
+  margin-top: -9px;
+  transition: box-shadow 0.2s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 20px #00FF87;
+}
+
+input[type='range']::-moz-range-track {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 100px;
+  height: 6px;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #00FF87;
+  box-shadow: 0 0 12px #00FF8780;
+}
+
+/* ── Wallet Adapter Override ─────────────────────────────────────────────── */
+.wallet-adapter-button {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  height: 40px !important;
+  padding: 0 16px !important;
+  backdrop-filter: blur(24px) !important;
+  transition: all 0.2s ease !important;
+}
+
+.wallet-adapter-button:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  background: rgba(0, 0, 0, 0.90) !important;
+  backdrop-filter: blur(40px) !important;
+}
+
+.wallet-adapter-modal {
+  background: rgba(20, 20, 20, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 20px !important;
+}

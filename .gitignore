@@ -1,0 +1,53 @@
+# Environment variables — NEVER commit secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Solana / Anchor build artefacts
+target/
+.anchor/
+
+# Keypairs — NEVER commit private keys
+payout-wallet.json
+wallet.json
+*.json.bak
+*-keypair.json
+deploy-keypair.json
+
+# Node.js
+node_modules/
+*/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+backend/dist/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Vite cache
+.vite/
+
+# IDEs
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Miscellaneous
+coverage/
+.nyc_output/
